@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Investment Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator-card">
+            <h1>Basic Investment Calculator</h1>
+            <p class="subtitle">Calculate your investment returns with compound interest</p>
+            
+            <form id="investment-form">
+                <div class="input-group">
+                    <label for="initial-amount">Initial Investment (₹)</label>
+                    <input type="number" id="initial-amount" placeholder="10000" min="0" step="100" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="monthly-contribution">Monthly Contribution (₹)</label>
+                    <input type="number" id="monthly-contribution" placeholder="1000" min="0" step="100" value="0">
+                </div>
+
+                <div class="input-group">
+                    <label for="interest-rate">Annual Interest Rate (%)</label>
+                    <input type="number" id="interest-rate" placeholder="12" min="0" max="100" step="0.1" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="time-period">Investment Period (Years)</label>
+                    <input type="number" id="time-period" placeholder="5" min="1" max="50" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="compound-frequency">Compounding Frequency</label>
+                    <select id="compound-frequency">
+                        <option value="1">Annually</option>
+                        <option value="2">Semi-Annually</option>
+                        <option value="4">Quarterly</option>
+                        <option value="12" selected>Monthly</option>
+                        <option value="365">Daily</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="calculate-btn">Calculate Returns</button>
+                <button type="button" class="reset-btn" id="reset-btn">Reset</button>
+            </form>
+
+            <div id="results" class="results hidden">
+                <h2>Investment Results</h2>
+                
+                <div class="result-grid">
+                    <div class="result-item highlight">
+                        <span class="result-label">Future Value</span>
+                        <span class="result-value" id="future-value">₹0</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Total Investment</span>
+                        <span class="result-value" id="total-invested">₹0</span>
+                    </div>
+                    
+                    <div class="result-item success">
+                        <span class="result-label">Total Returns</span>
+                        <span class="result-value" id="total-returns">₹0</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Return Percentage</span>
+                        <span class="result-value" id="return-percentage">0%</span>
+                    </div>
+                </div>
+
+                <div class="breakdown">
+                    <h3>Investment Breakdown</h3>
+                    <div class="breakdown-bars">
+                        <div class="bar-container">
+                            <div class="bar invested-bar" id="invested-bar"></div>
+                            <span class="bar-label">Principal + Contributions</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar returns-bar" id="returns-bar"></div>
+                            <span class="bar-label">Interest Earned</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
